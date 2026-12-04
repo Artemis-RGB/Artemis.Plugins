@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Specialized;
-using System.Diagnostics;
 using Artemis.Core;
 using Artemis.Core.LayerBrushes;
 using SkiaSharp;
@@ -14,9 +12,11 @@ namespace Artemis.Plugins.LayerBrushes.Noise
         private static readonly Random RAND = new();
         private readonly FastNoiseLite _noise;
         private readonly SKColor[] _colorMap;
-        private float _x;
-        private float _y;
-        private float _z;
+
+        // Position in noise space, kept in doubles so the animation doesn't stall after days of uptime
+        private double _x;
+        private double _y;
+        private double _z;
 
         public NoiseBrush()
         {
@@ -29,11 +29,12 @@ namespace Artemis.Plugins.LayerBrushes.Noise
 
         public override void EnableLayerBrush()
         {
-            Properties.LayerPropertyOnCurrentValueSet += (_, _) => Update(0);
+            Properties.LayerPropertyOnCurrentValueSet += PropertiesOnLayerPropertyOnCurrentValueSet;
         }
 
         public override void DisableLayerBrush()
         {
+            Properties.LayerPropertyOnCurrentValueSet -= PropertiesOnLayerPropertyOnCurrentValueSet;
         }
 
         public override void Update(double deltaTime)
@@ -41,9 +42,19 @@ namespace Artemis.Plugins.LayerBrushes.Noise
             if (Properties.Colors.GradientColor.CurrentValue == null)
                 return;
 
-            _x += Properties.ScrollSpeed.CurrentValue.X * 10 * (float) deltaTime;
-            _y += Properties.ScrollSpeed.CurrentValue.Y * 10 * (float) deltaTime;
-            _z += Properties.AnimationSpeed.CurrentValue * 2 * (float) deltaTime;
+            // Scroll in noise space at the current scale, so the scroll looks equally fast at any scale
+            (double scaleX, double scaleY) = GetScaleFactors();
+            _x += Properties.ScrollSpeed.CurrentValue.X * 10 * deltaTime * scaleX;
+            _y += Properties.ScrollSpeed.CurrentValue.Y * 10 * deltaTime * scaleY;
+            _z += Properties.AnimationSpeed.CurrentValue * 2 * deltaTime;
+
+            // A data binding can feed in NaN or infinity
+            if (!double.IsFinite(_x))
+                _x = 0;
+            if (!double.IsFinite(_y))
+                _y = 0;
+            if (!double.IsFinite(_z))
+                _z = 0;
 
             _noise.SetNoiseType(Properties.NoiseType);
             _noise.SetFractalType((FractalType) Properties.Fractal.FractalType.CurrentValue);
@@ -68,14 +79,6 @@ namespace Artemis.Plugins.LayerBrushes.Noise
                 _noise.SetCellularJitter(Properties.Cellular.Jitter);
             }
 
-            // A telltale sign of someone who can't do math very well
-            if (float.IsPositiveInfinity(_x) || float.IsNegativeInfinity(_x) || float.IsNaN(_x))
-                _x = 0;
-            if (float.IsPositiveInfinity(_y) || float.IsNegativeInfinity(_y) || float.IsNaN(_y))
-                _y = 0;
-            if (float.IsPositiveInfinity(_z) || float.IsNegativeInfinity(_z) || float.IsNaN(_z))
-                _z = 0;
-
             // If assigned to a small amount of LEDs updating the color map is not worth it
             if (Layer.Leds.Count <= 99)
                 return;
@@ -88,33 +91,36 @@ namespace Artemis.Plugins.LayerBrushes.Noise
             if (Properties.Colors.GradientColor.CurrentValue == null)
                 return SKColor.Empty;
 
-            float scrolledX = renderPoint.X + _x;
-            if (float.IsNaN(scrolledX) || float.IsInfinity(scrolledX))
-                scrolledX = 0;
-            float scrolledY = renderPoint.Y + _y;
-            if (float.IsNaN(scrolledY) || float.IsInfinity(scrolledY))
-                scrolledY = 0;
+            // Scale around the middle of the layer, so changing the scale zooms the pattern in place
+            (double scaleX, double scaleY) = GetScaleFactors();
+            double evalX = (renderPoint.X - Layer.Bounds.Width / 2) * scaleX + _x;
+            double evalY = (renderPoint.Y - Layer.Bounds.Height / 2) * scaleY + _y;
 
-            SKSize scale = Properties.Scale.CurrentValue;
-            float width = 1f / (MathF.Max(scale.Width, 0.001f) / 50f);
-            float height = 1f / (MathF.Max(scale.Height, 0.001f) / 50f);
-
-            float evalX = scrolledX * width;
-            float evalY = scrolledY * height;
-
-            // v should be between -1 and 1
+            // v should be between -1 and 1, normalize it to between 0 and 1
             float v = Math.Clamp(_noise.GetNoise(evalX, evalY, _z), -1f, 1f);
-            // normalize to between 0 and 1
             float amount = (v + 1f) / 2f;
 
-            int segments = Properties.Colors.Segments.CurrentValue - 1;
-            if (Properties.Colors.SegmentColors && segments > 0)
-                amount = MathF.Round(amount * segments, MidpointRounding.ToEven) / segments;
+            // Split the range into equally sized segments, each getting one color of the gradient
+            int segments = Properties.Colors.Segments.CurrentValue;
+            if (Properties.Colors.SegmentColors && segments > 1)
+                amount = (float) Math.Min((int) (amount * segments), segments - 1) / (segments - 1);
 
             // If assigned to a small amount of LEDs the color map is not updated
             if (Layer.Leds.Count > 99)
                 return _colorMap[Math.Clamp((int) (amount * 100), 0, 99)];
             return Properties.Colors.GradientColor.CurrentValue.GetColor(amount);
+        }
+
+        private (double X, double Y) GetScaleFactors()
+        {
+            SKSize scale = Properties.Scale.CurrentValue;
+            return (50.0 / Math.Max(scale.Width, 0.001f), 50.0 / Math.Max(scale.Height, 0.001f));
+        }
+
+        private void PropertiesOnLayerPropertyOnCurrentValueSet(object sender, LayerPropertyEventArgs e)
+        {
+            // Keeps the colors and noise settings current while the editor is paused
+            Update(0);
         }
     }
 }
