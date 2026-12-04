@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:core="clr-namespace:Artemis.Core;assembly=Artemis.Core"
+             xmlns:screens="clr-namespace:Artemis.Plugins.Nodes.General.Nodes.ProfileSettings.Screens"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Artemis.Plugins.Nodes.General.Nodes.ProfileSettings.Screens.ProfileSettingNodeCustomView"
+             x:DataType="screens:ProfileSettingNodeCustomViewModel">
+    <Grid>
+        <ComboBox Classes="condensed"
+                  MinWidth="150"
+                  VerticalAlignment="Top"
+                  PlaceholderText="Select a setting"
+                  ItemsSource="{CompiledBinding Settings}"
+                  SelectedItem="{CompiledBinding SelectedSetting}"
+                  IsVisible="{CompiledBinding !OutsideProfileContext}"
+                  IsEnabled="{CompiledBinding !HasNoSettings}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="core:ConfigurationInputItem">
+                    <TextBlock Text="{CompiledBinding Name}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Classes="BodyTextBlockStyle"
+                   Foreground="{DynamicResource TextFillColorSecondary}"
+                   TextWrapping="Wrap"
+                   MaxWidth="180"
+                   Margin="0 36 0 0"
+                   IsVisible="{CompiledBinding HasNoSettings}">
+            This profile has no settings yet, add them on the Settings tab.
+        </TextBlock>
+        <StackPanel IsVisible="{CompiledBinding OutsideProfileContext}" VerticalAlignment="Center">
+            <TextBlock Classes="BodyStrongTextBlockStyle" TextAlignment="Center">
+                Node not available
+            </TextBlock>
+            <TextBlock Classes="BodyTextBlockStyle" Foreground="{DynamicResource TextFillColorSecondary}" TextAlignment="Center">
+                This node can only be used in profile scripts.
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</UserControl>
