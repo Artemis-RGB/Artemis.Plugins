@@ -2,26 +2,45 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:core="clr-namespace:Artemis.Core;assembly=Artemis.Core"
              xmlns:screens="clr-namespace:Artemis.Plugins.Nodes.General.Nodes.ProfileSettings.Screens"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Artemis.Plugins.Nodes.General.Nodes.ProfileSettings.Screens.ProfileSettingNodeCustomView"
              x:DataType="screens:ProfileSettingNodeCustomViewModel">
     <Grid>
-        <ComboBox Classes="condensed"
-                  MinWidth="150"
-                  VerticalAlignment="Top"
-                  PlaceholderText="Select a setting"
-                  ItemsSource="{CompiledBinding Settings}"
-                  SelectedItem="{CompiledBinding SelectedSetting}"
-                  IsVisible="{CompiledBinding !OutsideProfileContext}"
-                  IsEnabled="{CompiledBinding !HasNoSettings}">
-            <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="core:ConfigurationInputItem">
-                    <TextBlock Text="{CompiledBinding Name}" />
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
-        </ComboBox>
+        <!-- Settings grouped by their section, like the data model picker groups by module -->
+        <DropDownButton MinWidth="150"
+                        MaxWidth="260"
+                        Height="24"
+                        Padding="6 2"
+                        FontSize="13"
+                        VerticalAlignment="Top"
+                        HorizontalContentAlignment="Left"
+                        IsVisible="{CompiledBinding !OutsideProfileContext}"
+                        IsEnabled="{CompiledBinding !HasNoSettings}"
+                        ToolTip.Tip="{CompiledBinding SelectedPath}">
+            <Panel>
+                <TextBlock Text="{CompiledBinding SelectedPath}" TextTrimming="CharacterEllipsis"
+                           IsVisible="{CompiledBinding SelectedPath, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Text="Select a setting" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           IsVisible="{CompiledBinding SelectedPath, Converter={x:Static ObjectConverters.IsNull}}" />
+            </Panel>
+            <DropDownButton.Flyout>
+                <MenuFlyout Placement="BottomEdgeAlignedLeft" ItemsSource="{CompiledBinding Sections}">
+                    <MenuFlyout.ItemContainerTheme>
+                        <ControlTheme TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}" x:DataType="screens:ProfileSettingSectionViewModel">
+                            <Setter Property="Header" Value="{CompiledBinding Name}" />
+                            <Setter Property="ItemsSource" Value="{CompiledBinding Settings}" />
+                            <Setter Property="ItemContainerTheme">
+                                <ControlTheme TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}" x:DataType="screens:ProfileSettingOptionViewModel">
+                                    <Setter Property="Header" Value="{CompiledBinding Name}" />
+                                    <Setter Property="Command" Value="{CompiledBinding Select}" />
+                                </ControlTheme>
+                            </Setter>
+                        </ControlTheme>
+                    </MenuFlyout.ItemContainerTheme>
+                </MenuFlyout>
+            </DropDownButton.Flyout>
+        </DropDownButton>
         <TextBlock Classes="BodyTextBlockStyle"
                    Foreground="{DynamicResource TextFillColorSecondary}"
                    TextWrapping="Wrap"

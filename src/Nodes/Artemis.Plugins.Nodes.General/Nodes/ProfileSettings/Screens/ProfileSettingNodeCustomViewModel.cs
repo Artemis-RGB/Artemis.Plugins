@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Reactive;
 using System.Reactive.Disposables.Fluent;
 using System.Reactive.Linq;
 using Artemis.Core;
@@ -13,6 +15,7 @@ public class ProfileSettingNodeCustomViewModel : CustomNodeViewModel
 {
     private readonly ProfileSettingNode _node;
     private readonly INodeEditorService _nodeEditorService;
+    private List<(string Section, ConfigurationInputItem Setting)> _shown = [];
 
     public ProfileSettingNodeCustomViewModel(ProfileSettingNode node, INodeScript script, INodeEditorService nodeEditorService) : base(node, script)
     {
@@ -30,39 +33,75 @@ public class ProfileSettingNodeCustomViewModel : CustomNodeViewModel
                 .Subscribe(_ => GetSettings())
                 .DisposeWith(d);
             GetSettings();
-        });
 
-        NodeModified += (_, _) => this.RaisePropertyChanged(nameof(SelectedSetting));
+            // Storage changes before the node loads the setting it points at, so follow the setting itself
+            Observable.FromEventPattern<PropertyChangedEventHandler, PropertyChangedEventArgs>(x => _node.PropertyChanged += x, x => _node.PropertyChanged -= x)
+                .Where(e => e.EventArgs.PropertyName == nameof(ProfileSettingNode.Setting))
+                .ObserveOn(RxApp.MainThreadScheduler)
+                .Subscribe(_ => this.RaisePropertyChanged(nameof(SelectedPath)))
+                .DisposeWith(d);
+        });
     }
 
-    public ObservableCollection<ConfigurationInputItem> Settings { get; } = new();
+    /// <summary>
+    ///     Gets the sections of the profile that have settings a script can read, with those settings.
+    /// </summary>
+    public ObservableCollection<ProfileSettingSectionViewModel> Sections { get; } = [];
 
     public bool OutsideProfileContext => _node.ProfileConfiguration == null;
-    public bool HasNoSettings => !OutsideProfileContext && Settings.Count == 0;
+    public bool HasNoSettings => !OutsideProfileContext && Sections.Count == 0;
 
-    public ConfigurationInputItem? SelectedSetting
+    /// <summary>
+    ///     Gets the section and name of the setting the node reads, <see langword="null" /> when it reads none.
+    /// </summary>
+    public string? SelectedPath
     {
-        get => _node.Setting;
-        set
+        get
         {
-            if (value != null && !Equals(_node.Setting, value))
-                _nodeEditorService.ExecuteCommand(Script, new UpdateProfileSettingNodeSetting(_node, value));
+            (string Section, ConfigurationInputItem? Setting) selected = _shown.FirstOrDefault(s => s.Setting == _node.Setting);
+            return selected.Setting == null ? null : $"{selected.Section} › {selected.Setting.Name}";
         }
+    }
+
+    private void Select(ConfigurationInputItem setting)
+    {
+        if (!Equals(_node.Setting, setting))
+            _nodeEditorService.ExecuteCommand(Script, new UpdateProfileSettingNodeSetting(_node, setting));
     }
 
     private void GetSettings()
     {
-        List<ConfigurationInputItem> settings = _node.ProfileConfiguration?.ConfigurationInputItems.ToList() ?? [];
+        // Zones pick LEDs, their value means nothing in a script
+        List<(string Section, ConfigurationInputItem Setting)> shown = _node.ProfileConfiguration?.ConfigurationSections
+            .SelectMany(section => section.Items.OfType<ConfigurationInputItem>().Where(i => i is not ConfigurationZoneItem).Select(i => (section.Name, i)))
+            .ToList() ?? [];
 
-        // Values change far more often than the settings themselves, only rebuild when the list actually changed
-        if (!settings.SequenceEqual(Settings))
+        // Values change far more often than the settings themselves, only rebuild when the settings or their names changed
+        if (!shown.Select(s => (s.Section, s.Setting, s.Setting.Name)).SequenceEqual(_shown.Select(s => (s.Section, s.Setting, s.Setting.Name))))
         {
-            Settings.Clear();
-            foreach (ConfigurationInputItem setting in settings)
-                Settings.Add(setting);
+            _shown = shown;
+            Sections.Clear();
+            foreach (IGrouping<string, (string Section, ConfigurationInputItem Setting)> section in shown.GroupBy(s => s.Section))
+            {
+                Sections.Add(new ProfileSettingSectionViewModel(
+                    section.Key,
+                    section.Select(s => new ProfileSettingOptionViewModel(s.Setting.Name, ReactiveCommand.Create(() => Select(s.Setting)))).ToList()
+                ));
+            }
+
             this.RaisePropertyChanged(nameof(HasNoSettings));
         }
 
-        this.RaisePropertyChanged(nameof(SelectedSetting));
+        this.RaisePropertyChanged(nameof(SelectedPath));
     }
 }
+
+/// <summary>
+///     A section of the profile's settings in the menu of the node.
+/// </summary>
+public record ProfileSettingSectionViewModel(string Name, IReadOnlyList<ProfileSettingOptionViewModel> Settings);
+
+/// <summary>
+///     A setting in the menu of the node.
+/// </summary>
+public record ProfileSettingOptionViewModel(string Name, ReactiveCommand<Unit, Unit> Select);

@@ -7,10 +7,11 @@ namespace Artemis.Plugins.Nodes.General.Nodes.ProfileSettings;
 public class ProfileSettingNode : Node<ProfileSettingNodeEntity, ProfileSettingNodeCustomViewModel>, IDisposable
 {
     private readonly object _settingLock = new();
+    private ConfigurationInputItem? _setting;
 
     public ProfileSettingNode() : base("Profile setting", "Outputs the value of one of the profile's settings")
     {
-        Output = CreateOutputPin(typeof(object), "Value");
+        Output = CreateOutputPin(typeof(object));
     }
 
     public OutputPin Output { get; }
@@ -23,7 +24,11 @@ public class ProfileSettingNode : Node<ProfileSettingNodeEntity, ProfileSettingN
     /// <summary>
     ///     Gets the setting the node outputs the value of.
     /// </summary>
-    public ConfigurationInputItem? Setting { get; private set; }
+    public ConfigurationInputItem? Setting
+    {
+        get => _setting;
+        private set => SetAndNotify(ref _setting, value);
+    }
 
     public override void Initialize(INodeScript script)
     {
@@ -69,11 +74,10 @@ public class ProfileSettingNode : Node<ProfileSettingNodeEntity, ProfileSettingN
                 return;
 
             Output.ChangeType(Setting.ValueType);
-            Output.Name = Setting.Name;
         }
     }
 
-    // Settings are added, removed and renamed while the profile is being designed
+    // Settings are added and removed while the profile is being designed
     private void ProfileConfigurationOnConfigurationChanged(object? sender, EventArgs e)
     {
         LoadSetting();
