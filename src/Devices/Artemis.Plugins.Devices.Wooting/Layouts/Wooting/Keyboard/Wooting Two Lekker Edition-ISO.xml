@@ -6,12 +6,12 @@
   <Type>Keyboard</Type>
   <Vendor>Wooting</Vendor>
   <Model>Wooting Two Lekker Edition</Model>
-  <Width>441</Width>
+  <Width>450</Width>
   <Height>150</Height>
   <Leds>
     <Led Id="Keyboard_Escape">
-      <X>7</X>
-      <Y>18</Y>
+      <X>8</X>
+      <Y>9</Y>
       <CustomData>
         <LogicalLayouts>
           <LogicalLayout Name="US" Image="Regular_Keys/Escape.png" />
@@ -157,8 +157,8 @@
       </CustomData>
     </Led>
     <Led Id="Keyboard_GraveAccentAndTilde">
-      <X>7</X>
-      <Y>39</Y>
+      <X>8</X>
+      <Y>+5</Y>
       <CustomData>
         <LogicalLayouts>
           <LogicalLayout Name="DE" Image="Regular_Keys/^.png" />
@@ -319,7 +319,7 @@
       </CustomData>
     </Led>
     <Led Id="Keyboard_Tab">
-      <X>7</X>
+      <X>8</X>
       <Y>+</Y>
       <Width>1.5</Width>
       <CustomData>
@@ -479,7 +479,7 @@
       </CustomData>
     </Led>
     <Led Id="Keyboard_CapsLock">
-      <X>7</X>
+      <X>8</X>
       <Y>~</Y>
       <Width>1.75</Width>
       <CustomData>
@@ -599,7 +599,7 @@
       </CustomData>
     </Led>
     <Led Id="Keyboard_LeftShift">
-      <X>7</X>
+      <X>8</X>
       <Y>+</Y>
       <Width>1.25</Width>
       <CustomData>
@@ -738,7 +738,7 @@
       </CustomData>
     </Led>
     <Led Id="Keyboard_LeftCtrl">
-      <X>7</X>
+      <X>8</X>
       <Y>~</Y>
       <Width>1.25</Width>
       <CustomData>
