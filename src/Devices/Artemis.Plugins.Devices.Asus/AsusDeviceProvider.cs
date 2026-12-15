@@ -34,7 +34,7 @@ namespace Artemis.Plugins.Devices.Asus
         public override void Disable()
         {
             _deviceService.RemoveDeviceProvider(this);
-            RgbDeviceProvider.Exception += Provider_OnException;
+            RgbDeviceProvider.Exception -= Provider_OnException;
             RgbDeviceProvider.Dispose();
         }
 
