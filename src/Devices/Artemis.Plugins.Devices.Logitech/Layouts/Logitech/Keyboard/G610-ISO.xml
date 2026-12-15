@@ -202,7 +202,4 @@
       <Y>5</Y>
     </Led>
   </Leds>
-  <CustomData>
-    <DeviceImage>G610.png</DeviceImage>
-  </CustomData>
 </Device>
