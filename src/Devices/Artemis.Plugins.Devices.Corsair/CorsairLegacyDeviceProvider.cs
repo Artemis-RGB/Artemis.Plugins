@@ -8,7 +8,7 @@ using Artemis.Core.DeviceProviders;
 using Artemis.Core.Services;
 using Artemis.Plugins.Devices.Corsair.Extensions;
 using RGB.NET.Core;
-using RGB.NET.Devices.Corsair;
+using RGB.NET.Devices.CorsairLegacy;
 using Serilog;
 using RGBDeviceProvider = RGB.NET.Devices.CorsairLegacy.CorsairLegacyDeviceProvider;
 
