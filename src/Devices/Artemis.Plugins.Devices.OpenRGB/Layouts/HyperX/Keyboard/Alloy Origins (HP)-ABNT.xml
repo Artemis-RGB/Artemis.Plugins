@@ -195,6 +195,6 @@
     <Led Id="Keyboard_NumPeriodAndDelete" />
   </Leds>
   <CustomData>
-    <DeviceImage>HyperXAlloyOrigins-ABNT.png</DeviceImage>
+    <DeviceImage>HyperXAlloyOrigins-abnt.png</DeviceImage>
   </CustomData>
 </Device>

@@ -245,7 +245,7 @@
       <CustomData>
         <LogicalLayouts>
           <LogicalLayout Name="DE" Image="Keys/5_PERCENT.png" />
-          <LogicalLayout Name="UK" Image="Keys/5_Percent.png" />
+          <LogicalLayout Name="UK" Image="Keys/5_PERCENT.png" />
         </LogicalLayouts>
       </CustomData>
     </Led>
@@ -299,7 +299,7 @@
       <CustomData>
         <LogicalLayouts>
           <LogicalLayout Name="DE" Image="Keys/Eszett_BackSlash_QuestionMark.png" />
-          <LogicalLayout Name="UK" Image="Keys/Minus_Underscore.png" />
+          <LogicalLayout Name="UK" Image="Keys/MINUS_UNDERSCORE.png" />
         </LogicalLayouts>
       </CustomData>
     </Led>

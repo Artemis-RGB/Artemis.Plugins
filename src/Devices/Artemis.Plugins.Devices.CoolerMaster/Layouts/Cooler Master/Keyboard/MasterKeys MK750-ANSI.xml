@@ -211,7 +211,7 @@
       <X>+0.25</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Keys/4_Dollar.png" />
+          <LogicalLayout Name="NA" Image="Keys/4_DOLLAR.png" />
         </LogicalLayouts>
       </CustomData>
     </Led>
@@ -267,7 +267,7 @@
       <X>+0.25</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Keys/Minus_Underscore.png" />
+          <LogicalLayout Name="NA" Image="Keys/MINUS_UNDERSCORE.png" />
         </LogicalLayouts>
       </CustomData>
     </Led>
