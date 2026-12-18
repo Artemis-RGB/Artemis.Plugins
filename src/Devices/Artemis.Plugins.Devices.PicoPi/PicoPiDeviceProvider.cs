@@ -1,8 +1,8 @@
-﻿using Artemis.Core;
+﻿using System.Collections.Generic;
+using Artemis.Core;
 using Artemis.Core.DeviceProviders;
-using Artemis.Core.Services;
 using RGB.NET.Core;
-using Serilog;
+using RGB.NET.Devices.PicoPi;
 using RGBDeviceProvider = RGB.NET.Devices.PicoPi.PicoPiDeviceProvider;
 
 namespace Artemis.Plugins.Devices.PicoPi
@@ -11,30 +11,29 @@ namespace Artemis.Plugins.Devices.PicoPi
     [PluginFeature(Name = "PicoPi Device Provider")]
     public class PicoPiDeviceProvider : DeviceProvider
     {
-        private readonly ILogger _logger;
-        private readonly IDeviceService _deviceService;
-
-        public PicoPiDeviceProvider(ILogger logger, IDeviceService deviceService)
-        {
-            _logger = logger;
-            _deviceService = deviceService;
-        }
-        
-        public override RGBDeviceProvider RgbDeviceProvider => RGBDeviceProvider.Instance;
-
         public override void Enable()
         {
-            RgbDeviceProvider.Exception += Provider_OnException;
-            _deviceService.AddDeviceProvider(this);
         }
 
         public override void Disable()
         {
-            _deviceService.RemoveDeviceProvider(this);
-            RgbDeviceProvider.Exception -= Provider_OnException;
-            RgbDeviceProvider.Dispose();
         }
 
-        private void Provider_OnException(object sender, ExceptionEventArgs args) => _logger.Debug(args.Exception, "PicoPi Exception: {message}", args.Exception.Message);
+        /// <inheritdoc />
+        protected override IRGBDeviceProvider CreateRgbDeviceProvider(DeviceProviderContext context)
+        {
+            // Bulk updates need libusb, which isn't shipped with the plugin yet. Without it RGB.NET logs that and uses HID
+            return new RGBDeviceProvider(context.Configure(new PicoPiDeviceProviderOptions()), context.LoggerFactory);
+        }
+
+        /// <inheritdoc />
+        public override IEnumerable<string> GetLegacyIdentifiers(IRGBDevice device)
+        {
+            // RGB.NET 3 put the board id and the channel into the name, RGB.NET 4 only into the device id
+            if (device.DeviceInfo is not PicoPiRGBDeviceInfo info)
+                yield break;
+
+            yield return $"{info.Manufacturer} {info.Model} {info.Id} (Channel {info.Channel})-{info.Manufacturer}-{info.Model}-{info.DeviceType}";
+        }
     }
 }
