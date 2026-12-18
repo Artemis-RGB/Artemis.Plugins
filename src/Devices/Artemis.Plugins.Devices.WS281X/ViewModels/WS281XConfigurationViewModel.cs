@@ -3,7 +3,6 @@ using System.Collections.ObjectModel;
 using System.Reactive;
 using System.Threading.Tasks;
 using Artemis.Core;
-using Artemis.Core.Services;
 using Artemis.Plugins.Devices.WS281X.Settings;
 using Artemis.Plugins.Devices.WS281X.ViewModels.Dialogs;
 using Artemis.UI.Shared;
@@ -17,16 +16,14 @@ namespace Artemis.Plugins.Devices.WS281X.ViewModels;
 public class WS281XConfigurationViewModel : PluginConfigurationViewModel
 {
     private readonly PluginSetting<List<DeviceDefinition>> _definitions;
-    private readonly IPluginManagementService _pluginManagementService;
     private readonly PluginSettings _settings;
     private readonly IWindowService _windowService;
 
 
-    public WS281XConfigurationViewModel(Plugin plugin, PluginSettings settings, IWindowService windowService, IPluginManagementService pluginManagementService) : base(plugin)
+    public WS281XConfigurationViewModel(Plugin plugin, PluginSettings settings, IWindowService windowService) : base(plugin)
     {
         _settings = settings;
         _windowService = windowService;
-        _pluginManagementService = pluginManagementService;
         _definitions = _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>());
 
         //DeviceDefinitions setting may be loaded with a null list
@@ -91,14 +88,8 @@ public class WS281XConfigurationViewModel : PluginConfigurationViewModel
         _definitions.Save();
         TurnOffLedsOnShutdown.Save();
 
-        // Fire & forget re-enabling the plugin
-        Task.Run(() =>
-        {
-            WS281XDeviceProvider deviceProvider = Plugin.GetFeature<WS281XDeviceProvider>();
-            if (deviceProvider == null || !deviceProvider.IsEnabled) return;
-            _pluginManagementService.DisablePluginFeature(deviceProvider, false);
-            _pluginManagementService.EnablePluginFeature(deviceProvider, false);
-        });
+        // Fire & forget restarting the provider, if that fails the feature is disabled and shows why
+        Plugin.GetFeature<WS281XDeviceProvider>()?.ApplyDefinitionsAsync();
 
         Close();
     }
