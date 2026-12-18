@@ -4,7 +4,6 @@ using System.Linq;
 using System.Reactive;
 using System.Threading.Tasks;
 using Artemis.Core;
-using Artemis.Core.Services;
 using Artemis.Plugins.Devices.OpenRGB.Settings;
 using Artemis.UI.Shared;
 using Artemis.UI.Shared.Services;
@@ -16,13 +15,11 @@ namespace Artemis.Plugins.Devices.OpenRGB.ViewModels
     {
         private readonly PluginSetting<List<OpenRGBServerSetting>> _definitions;
         private readonly PluginSetting<bool> _forceAddAllDevicesSetting;
-        private readonly IPluginManagementService _pluginManagementService;
         private readonly IWindowService _windowService;
         private bool _forceAddAllDevices;
 
-        public OpenRGBConfigurationDialogViewModel(Plugin plugin, PluginSettings settings, IPluginManagementService pluginManagementService, IWindowService windowService) : base(plugin)
+        public OpenRGBConfigurationDialogViewModel(Plugin plugin, PluginSettings settings, IWindowService windowService) : base(plugin)
         {
-            _pluginManagementService = pluginManagementService;
             _windowService = windowService;
             _definitions = OpenRGBSettings.GetServers(settings);
             _forceAddAllDevicesSetting = settings.GetSetting("ForceAddAllDevices", false);
@@ -63,14 +60,8 @@ namespace Artemis.Plugins.Devices.OpenRGB.ViewModels
             _forceAddAllDevicesSetting.Value = ForceAddAllDevices;
             _forceAddAllDevicesSetting.Save();
 
-            // Fire & forget re-enabling the plugin
-            Task.Run(() =>
-            {
-                OpenRGBDeviceProvider deviceProvider = Plugin.GetFeature<OpenRGBDeviceProvider>();
-                if (deviceProvider == null || !deviceProvider.IsEnabled) return;
-                _pluginManagementService.DisablePluginFeature(deviceProvider, false);
-                _pluginManagementService.EnablePluginFeature(deviceProvider, false);
-            });
+            // Fire & forget restarting the provider, if that fails the feature is disabled and shows why
+            Plugin.GetFeature<OpenRGBDeviceProvider>()?.ApplySettingsAsync();
             Close();
         }
 
