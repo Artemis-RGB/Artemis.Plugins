@@ -13,6 +13,7 @@ public class DeviceConfigurationDialogViewModel : ContentDialogViewModelBase
 {
     private readonly DeviceDefinition _device;
     private readonly ObservableAsPropertyHelper<bool> _isUdpBased;
+    private readonly ObservableAsPropertyHelper<string> _supportHint;
     private string _hostname;
     private string _name;
     private string _port;
@@ -29,10 +30,19 @@ public class DeviceConfigurationDialogViewModel : ContentDialogViewModelBase
         _hostname = _device.Hostname;
         _speed = _device.Speed;
         _isUdpBased = this.WhenAnyValue(vm => vm.Type, type => type == DeviceDefinitionType.ESP8266).ToProperty(this, vm => vm.IsUdpBased);
+        _supportHint = this.WhenAnyValue(vm => vm.Type, DeviceDefinition.GetSupportHint).ToProperty(this, vm => vm.SupportHint);
 
-        SpeedList = [9600, 115200, 230400, 460800, 921600, 1500000];
+        SpeedList = [9600, 115200, 230400, 460800, 500000, 921600, 1500000];
+        if (!SpeedList.Contains(_speed))
+            SpeedList.Add(_speed);
+
+        // Keep the configured port selectable while it isn't connected, the device appears once it is
         Ports = new ObservableCollection<string>(SerialPort.GetPortNames());
+        if (!string.IsNullOrWhiteSpace(_port) && !Ports.Contains(_port))
+            Ports.Add(_port);
+
         this.ValidationRule(vm => vm.Type, type => type != null, "Device type is required");
+        this.ValidationRule(vm => vm.Type, type => DeviceDefinition.GetSupportHint(type) == null, "This device type is no longer supported");
         this.ValidationRule(vm => vm.Port, this.WhenAnyValue(vm => vm.IsUdpBased, vm => vm.Port, (udpBased, port) => udpBased || !string.IsNullOrWhiteSpace(port)), "Device port is required");
         this.ValidationRule(vm => vm.Hostname, this.WhenAnyValue(vm => vm.IsUdpBased, vm => vm.Hostname, (udpBased, hostname) => !udpBased || !string.IsNullOrWhiteSpace(hostname)), "A hostname is required");
         Accept = ReactiveCommand.Create(ExecuteAccept, ValidationContext.Valid);
@@ -69,6 +79,7 @@ public class DeviceConfigurationDialogViewModel : ContentDialogViewModelBase
     }
 
     public bool IsUdpBased => _isUdpBased.Value;
+    public string SupportHint => _supportHint.Value;
 
     public ObservableCollection<string> Ports { get; }
     public ObservableCollection<int> SpeedList { get; }

@@ -18,6 +18,11 @@
 
         <Label>Device type:</Label>
         <shared:EnumComboBox Value="{CompiledBinding Type}"/>
+        <TextBlock Classes="subtitle"
+                   TextWrapping="Wrap"
+                   Margin="0 5 0 0"
+                   Text="{CompiledBinding SupportHint}"
+                   IsVisible="{CompiledBinding SupportHint, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
         <StackPanel IsVisible="{CompiledBinding !IsUdpBased}" HorizontalAlignment="Stretch">
             <Label>COM port:</Label>

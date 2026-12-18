@@ -24,12 +24,7 @@ public class WS281XConfigurationViewModel : PluginConfigurationViewModel
     {
         _settings = settings;
         _windowService = windowService;
-        _definitions = _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>());
-
-        //DeviceDefinitions setting may be loaded with a null list
-        if (_definitions.Value == null)
-            _definitions.Value = new List<DeviceDefinition>();
-            
+        _definitions = WS281XSettings.GetDefinitions(_settings);
         Definitions = new ObservableCollection<DeviceDefinition>(_definitions.Value);
         TurnOffLedsOnShutdown = _settings.GetSetting("TurnOffLedsOnShutdown", false);
 

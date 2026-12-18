@@ -48,7 +48,7 @@ namespace Artemis.Plugins.Devices.WS281X
         protected override IRGBDeviceProvider CreateRgbDeviceProvider(DeviceProviderContext context)
         {
             WS281XDeviceProviderOptions options = new();
-            foreach (DeviceDefinition deviceDefinition in _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>()).Value ?? [])
+            foreach (DeviceDefinition deviceDefinition in WS281XSettings.GetDefinitions(_settings).Value)
             {
                 // Ports that aren't there (yet) are watched by RGB.NET, the device appears once the port does
                 if (deviceDefinition.Type == DeviceDefinitionType.Arduino)
