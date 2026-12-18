@@ -1,73 +1,59 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using Artemis.Core;
-using Artemis.Core.Services;
-using RGB.NET.Devices.Wooting.Enum;
-using Serilog;
+using RGB.NET.Core;
+using RGB.NET.Devices.Wooting;
 
 namespace Artemis.Plugins.Devices.Wooting.Services.ProfileService;
 
 public sealed class WootingProfileService : ReusableService
 {
-    private readonly ILogger _logger;
-    private List<WootingProfileDevice> _devices;
+    private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(2);
+
+    private readonly Plugin _plugin;
+    private List<WootingProfileDevice> _devices = [];
     private DateTime _lastUpdate;
-    public IList<WootingProfileDevice> Devices => IsActivated ? _devices : Array.Empty<WootingProfileDevice>();
 
-    private readonly TimeSpan _updateInterval = TimeSpan.FromMilliseconds(2000);
-
-    public WootingProfileService(ILogger logger)
+    public WootingProfileService(Plugin plugin)
     {
-        _logger = logger;
+        _plugin = plugin;
     }
+
+    public IList<WootingProfileDevice> Devices => IsActivated ? _devices : Array.Empty<WootingProfileDevice>();
 
     public void Update()
     {
-        if (!IsActivated || _devices.Count == 0)
+        if (!IsActivated)
             return;
 
         DateTime now = DateTime.Now;
-        if (now - _lastUpdate < _updateInterval)
+        if (now - _lastUpdate < UpdateInterval)
             return;
-
-        if (!WootingSdk.IsConnected())
-        {
-            _logger.Error("Wooting SDK is not connected");
-            return;
-        }
-
-        for (byte i = 0; i < _devices.Count; i++)
-        {
-            WootingProfileDevice device = _devices[i];
-            if (WootingSdk.TryGetProfile(i, device.Info.V2Interface, out int p))
-                device.Profile = p;
-        }
 
         _lastUpdate = now;
+
+        // The devices are read through the device provider, so profiles are only known while it is enabled.
+        // The indexes stay the ones the SDK gives the connected devices, RGB.NET adds the devices in that order
+        List<WootingProfileDevice> devices = [];
+        IRGBDeviceProvider provider = _plugin.GetFeature<WootingDeviceProvider>()?.RgbDeviceProvider;
+        if (provider != null)
+        {
+            foreach (WootingRGBDevice device in provider.Devices.OfType<WootingRGBDevice>().Where(d => d.ConnectionState == DeviceConnectionState.Connected))
+                devices.Add(new WootingProfileDevice(device.DeviceInfo.Model, device.TryGetActiveProfile(out int profile) ? profile : -1));
+        }
+
+        _devices = devices;
     }
 
     protected override void Activate()
     {
-        _devices = new List<WootingProfileDevice>();
-
-        if (!WootingSdk.IsConnected())
-        {
-            _logger.Information("Wooting SDK is not connected");
-            return;
-        }
-
-        byte keyboardCount = WootingSdk.GetDeviceCount();
-        for (byte i = 0; i < keyboardCount; i++)
-        {
-            WootingUsbMeta info = WootingSdk.GetDeviceInfo(i);
-            _devices.Add(new WootingProfileDevice(info));
-        }
+        // Read the profiles with the next update
+        _lastUpdate = DateTime.MinValue;
     }
 
     protected override void Deactivate()
     {
-        _devices.Clear();
+        _devices = [];
     }
 }

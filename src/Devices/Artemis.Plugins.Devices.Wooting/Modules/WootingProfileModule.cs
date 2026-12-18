@@ -19,11 +19,7 @@ public class WootingProfileModule : Module<WootingDataModel>
     public override void Enable()
     {
         _useToken = _profileService.RegisterUse();
-        for (int index = 0; index < _profileService.Devices.Count; index++)
-        {
-            WootingProfileDevice item = _profileService.Devices[index];
-            DataModel.AddDynamicChild(index.ToString(), new WootingProfileDataModel(), item.Info.Model);
-        }
+        UpdateProfiles();
     }
 
     public override void Update(double deltaTime)
@@ -42,10 +38,13 @@ public class WootingProfileModule : Module<WootingDataModel>
         for (int index = 0; index < _profileService.Devices.Count; index++)
         {
             WootingProfileDevice device = _profileService.Devices[index];
-            if (!DataModel.TryGetDynamicChild(index.ToString(), out DynamicChild<WootingProfileDataModel> deviceDataModel))
-                continue;
 
-            deviceDataModel.Value.Profile = device.Profile;
+            // Devices can be connected after the module was enabled. Children of devices that are gone are kept, like before
+            if (!DataModel.TryGetDynamicChild(index.ToString(), out DynamicChild<WootingProfileDataModel> deviceDataModel))
+                deviceDataModel = DataModel.AddDynamicChild(index.ToString(), new WootingProfileDataModel(), device.Model);
+
+            if (device.Profile >= 0)
+                deviceDataModel.Value.Profile = device.Profile;
         }
     }
 }
