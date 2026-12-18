@@ -1,5 +1,4 @@
 ﻿using Artemis.Core;
-using RGB.NET.Core;
 
 namespace Artemis.Plugins.Nodes.General.Nodes.Mathematics;
 
@@ -36,7 +35,7 @@ public class LerpNode : Node
     {
         float a = A.Value;
         float b = B.Value;
-        float t = ((float)T.Value).Clamp(0f, 1f);
+        float t = Math.Clamp((float)T.Value, 0f, 1f);
         Result.Value = ((b - a) * t) + a;
     }
 

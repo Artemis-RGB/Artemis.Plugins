@@ -1,5 +1,4 @@
 ﻿using Artemis.Core;
-using RGB.NET.Core;
 using SkiaSharp;
 
 namespace Artemis.Plugins.Nodes.General.Nodes.Color;
@@ -38,20 +37,12 @@ public class LerpSKColorNode : Node
     {
         SKColor a = A.Value;
         SKColor b = B.Value;
-        float t = ((float)T.Value).Clamp(0f, 1f);
+        float t = Math.Clamp((float)T.Value, 0f, 1f);
 
-        float aAlpha = a.Alpha.GetPercentageFromByteValue();
-        float aRed = a.Red.GetPercentageFromByteValue();
-        float aGreen = a.Green.GetPercentageFromByteValue();
-        float aBlue = a.Blue.GetPercentageFromByteValue();
-
-        float alpha = ((b.Alpha.GetPercentageFromByteValue() - aAlpha) * t) + aAlpha;
-        float red = ((b.Red.GetPercentageFromByteValue() - aRed) * t) + aRed;
-        float green = ((b.Green.GetPercentageFromByteValue() - aGreen) * t) + aGreen;
-        float blue = ((b.Blue.GetPercentageFromByteValue() - aBlue) * t) + aBlue;
-
-        Result.Value = new SKColor(red.GetByteValueFromPercentage(), green.GetByteValueFromPercentage(), blue.GetByteValueFromPercentage(), alpha.GetByteValueFromPercentage());
+        Result.Value = new SKColor(Lerp(a.Red, b.Red, t), Lerp(a.Green, b.Green, t), Lerp(a.Blue, b.Blue, t), Lerp(a.Alpha, b.Alpha, t));
     }
+
+    private static byte Lerp(byte a, byte b, float t) => (byte)MathF.Round(a + ((b - a) * t));
 
     #endregion
 }
