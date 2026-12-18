@@ -1,8 +1,8 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
 using Artemis.Core.DeviceProviders;
-using Artemis.Core.Services;
 using RGB.NET.Core;
-using Serilog;
+using RGB.NET.Devices.Wooting;
 using RGBDeviceProvider = RGB.NET.Devices.Wooting.WootingDeviceProvider;
 
 namespace Artemis.Plugins.Devices.Wooting
@@ -10,35 +10,45 @@ namespace Artemis.Plugins.Devices.Wooting
     // ReSharper disable once UnusedMember.Global
     public class WootingDeviceProvider : DeviceProvider
     {
-        private readonly ILogger _logger;
-        private readonly IDeviceService _deviceService;
+        private const string HardwareKeyPrefix = "model:";
 
-        public WootingDeviceProvider(ILogger logger, IDeviceService deviceService)
+        public WootingDeviceProvider()
         {
-            _logger = logger;
-            _deviceService = deviceService;
             CanDetectPhysicalLayout = true;
         }
-        
-        public override RGBDeviceProvider RgbDeviceProvider => RGBDeviceProvider.Instance;
 
         public override void Enable()
         {
-            RGBDeviceProvider.PossibleX64NativePathsWindows.Add(Path.Combine(Plugin.Directory.FullName, "x64", "wooting-rgb-sdk64.dll"));
-            RGBDeviceProvider.PossibleX86NativePathsWindows.Add(Path.Combine(Plugin.Directory.FullName, "x86", "wooting-rgb-sdk.dll"));
-            RGBDeviceProvider.PossibleNativePathsLinux.Add(Path.Combine(Plugin.Directory.FullName, "x64", "libwooting-rgb-sdk.so"));
-
-            RgbDeviceProvider.Exception += Provider_OnException;
-            _deviceService.AddDeviceProvider(this);
         }
 
         public override void Disable()
         {
-            _deviceService.RemoveDeviceProvider(this);
-            RgbDeviceProvider.Exception -= Provider_OnException;
-            RgbDeviceProvider.Dispose();
         }
 
-        private void Provider_OnException(object sender, ExceptionEventArgs args) => _logger.Debug(args.Exception, "Wooting Exception: {message}", args.Exception.Message);
+        /// <inheritdoc />
+        protected override IRGBDeviceProvider CreateRgbDeviceProvider(DeviceProviderContext context)
+        {
+            // The plugin folder is searched first, RGB.NET finds x64/wooting-rgb-sdk64.dll (and the Linux and macOS libraries) in it
+            return new RGBDeviceProvider(context.Configure(new WootingDeviceProviderOptions()), context.LoggerFactory);
+        }
+
+        /// <inheritdoc />
+        public override IEnumerable<string> GetLegacyIdentifiers(IRGBDevice device)
+        {
+            // RGB.NET 3 put "Wooting" in front of the model, which already starts with "Wooting" ("Wooting Wooting Two HE"), and
+            // numbered identical models in SDK order: "Wooting Wooting Two HE (2)". RGB.NET 4 keeps that order as the number in
+            // the hardware key ("model:Wooting Two HE/1"), counting from 0
+            IRGBDeviceInfo info = device.DeviceInfo;
+            string hardwareKey = device.Id.HardwareKey;
+            if (!hardwareKey.StartsWith(HardwareKeyPrefix))
+                yield break;
+
+            int separator = hardwareKey.LastIndexOf('/');
+            if (separator < 0 || !int.TryParse(hardwareKey.AsSpan(separator + 1), out int ordinal))
+                yield break;
+
+            string number = ordinal == 0 ? "" : $" ({ordinal + 1})";
+            yield return $"{info.Manufacturer} {info.Model}{number}-{info.Manufacturer}-{info.Model}-{info.DeviceType}";
+        }
     }
 }
