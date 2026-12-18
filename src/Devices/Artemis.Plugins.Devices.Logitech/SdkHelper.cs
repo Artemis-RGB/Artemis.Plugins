@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using System.Threading;
 using Artemis.Core;
 using Microsoft.Win32;
 using Serilog;
@@ -12,6 +11,10 @@ public static class SdkHelper
     private const string GHUB_REGISTRY_KEY = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{521c89be-637f-4274-a840-baaf7460c2b2}";
     private const string LGS_REGISTRY_KEY = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Logitech Gaming Software";
     
+    /// <summary>
+    ///     Starts G HUB or LGS if neither is running. Doesn't wait for the SDK: until it's available, RGB.NET reports the
+    ///     provider as unavailable and keeps trying to connect.
+    /// </summary>
     public static void EnsureSdkAvailable(ILogger logger)
     {
         // If GHub or LGS are running, the SDK is available
@@ -33,10 +36,6 @@ public static class SdkHelper
             // Start GHub
             ProcessStartInfo startInfo = new() {FileName = path, Arguments = "--minimized", UseShellExecute = true};
             Process.Start(startInfo);
-            
-            // Wait for GHub, slowpoke
-            logger.Information("Waiting 14 sec for the Logitech SDK to become available...");
-            Thread.Sleep(14000);
         }
         else if (lgsPath != null)
         {
@@ -46,10 +45,6 @@ public static class SdkHelper
             // Start LGS
             ProcessStartInfo startInfo = new() {FileName = path, Arguments = "/minimized", UseShellExecute = true};
             Process.Start(startInfo);
-            
-            // Wait for LGS
-            logger.Information("Waiting 4 sec for the Logitech SDK to become available...");
-            Thread.Sleep(4000);
         }
     }
 
