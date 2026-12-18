@@ -73,7 +73,7 @@ namespace Artemis.Plugins.Devices.Corsair
             return base.GetDeviceLayoutName(device);
         }
 
-        private void RgbDeviceProviderOnStateChanged(object sender, ProviderStateChangedEventArgs e)
+        private void RgbDeviceProviderOnStateChanged(object? sender, ProviderStateChangedEventArgs e)
         {
             if (e.NewState != ProviderState.Ready || sender is not RGBDeviceProvider { SessionDetails: { } details })
                 return;
