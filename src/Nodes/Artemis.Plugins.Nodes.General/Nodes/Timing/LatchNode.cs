@@ -1,7 +1,6 @@
 ﻿using System.Diagnostics;
 using Artemis.Core;
 using Artemis.Core.Events;
-using RGB.NET.Core;
 
 namespace Artemis.Plugins.Nodes.General.Nodes.Timing;
 
@@ -106,7 +105,7 @@ public class LatchNode : Node
             _lastUpdateTimestamp = Stopwatch.GetTimestamp();
         }
         else
-            LastUpdateTime.Value = TimerHelper.GetElapsedTime(_lastUpdateTimestamp);
+            LastUpdateTime.Value = Stopwatch.GetElapsedTime(_lastUpdateTimestamp).TotalMilliseconds;
     }
 
     #endregion

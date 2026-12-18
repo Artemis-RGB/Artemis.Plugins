@@ -1,7 +1,6 @@
 ﻿using System.Diagnostics;
 using Artemis.Core;
 using Artemis.Core.Events;
-using RGB.NET.Core;
 
 namespace Artemis.Plugins.Nodes.General.Nodes.Timing;
 
@@ -98,7 +97,7 @@ public class DelayNode : Node
     /// <inheritdoc />
     public override void Evaluate()
     {
-        double nextUpdateIn = Delay.Value - TimerHelper.GetElapsedTime(_lastUpdateTimestamp);
+        double nextUpdateIn = Delay.Value - Stopwatch.GetElapsedTime(_lastUpdateTimestamp).TotalMilliseconds;
         NextUpdateTime.Value = nextUpdateIn;
 
         if (nextUpdateIn <= 0)

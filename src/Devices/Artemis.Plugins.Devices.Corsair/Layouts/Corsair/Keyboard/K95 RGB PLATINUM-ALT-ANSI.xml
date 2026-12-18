@@ -901,178 +901,83 @@
       <Y>0</Y>
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe2">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe3">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe4">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe5">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe6">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe7">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe8">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe9">
       <Shape>M0.2,1 L1,1 L1,0 L0,0z</Shape>
       <Width>24.47368mm</Width>
       <Height>1</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe10">
       <Width>24.47368mm</Width>
       <Height>1</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe11">
       <Shape>M0,0 L0,1 L0.8,1 L1,0z</Shape>
       <Width>24.47368mm</Width>
       <Height>1</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe12">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe13">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe14">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe15">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe16">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe17">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe18">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
     <Led Id="LedStripe19">
       <Width>24.47368mm</Width>
       <Height>4mm</Height>
-      <CustomData>
-        <LogicalLayouts>
-          <LogicalLayout Name="NA" Image="Strafe_Keys/Empty.png" />
-        </LogicalLayouts>
-      </CustomData>
     </Led>
   </Leds>
   <CustomData>
-    <DeviceImage>K95 RGB Platinum.png</DeviceImage>
+    <DeviceImage>K95 RGB PLATINUM.png</DeviceImage>
   </CustomData>
 </Device>

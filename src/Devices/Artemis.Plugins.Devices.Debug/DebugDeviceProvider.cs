@@ -1,10 +1,8 @@
-﻿using System;
+﻿using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using Artemis.Core;
 using Artemis.Core.DeviceProviders;
-using Artemis.Core.Services;
 using Artemis.Plugins.Devices.Debug.Settings;
 using RGB.NET.Core;
 using RGB.NET.Devices.Debug;
@@ -16,89 +14,80 @@ namespace Artemis.Plugins.Devices.Debug
     // ReSharper disable once UnusedMember.Global
     public class DebugDeviceProvider : DeviceProvider
     {
-        private readonly List<ArtemisLayout> _deviceLayouts = new();
+        // The layouts of the simulated devices by their hardware key, the layout path
+        private readonly ConcurrentDictionary<string, ArtemisLayout> _deviceLayouts = new();
         private readonly ILogger _logger;
-        private readonly IDeviceService _deviceService;
-        private readonly IRenderService _renderService;
         private readonly PluginSettings _settings;
 
-        public DebugDeviceProvider(IDeviceService deviceService, IRenderService renderService, PluginSettings settings, ILogger logger)
+        public DebugDeviceProvider(PluginSettings settings, ILogger logger)
         {
             _settings = settings;
             _logger = logger;
-            _deviceService = deviceService;
-            _renderService = renderService;
         }
-        
-        public override RGBDeviceProvider RgbDeviceProvider => RGBDeviceProvider.Instance;
+
+        /// <inheritdoc />
+        public override bool TurnOffLedsOnStop => _settings.GetSetting("TurnOffLedsOnDisable", true).Value;
 
         public override void Enable()
         {
-            PopulateDevices();
         }
 
         public override void Disable()
         {
-            // Turn off the LEDs on every device before we leave
-            if (_settings.GetSetting("TurnOffLedsOnDisable", true).Value)
-            {
-                foreach (IRGBDevice rgbDevice in RgbDeviceProvider.Devices)
-                {
-                    ListLedGroup _ = new(_renderService.Surface, rgbDevice)
-                    {
-                        Brush = new SolidColorBrush(new Color(0, 0, 0)),
-                        ZIndex = 999
-                    };
-                }
-                // Don't wait for the next update, force one now and flush all LEDs for good measure
-                _renderService.Surface.Update(true);
-
-                // TODO: Remove this when device providers flush on dispose
-                Thread.Sleep(200);
-                
-                // Force devices to update straight away
-                foreach (IRGBDevice rgbDevice in RgbDeviceProvider.Devices)
-                    rgbDevice.Update(true);
-            }
-
-            _deviceService.RemoveDeviceProvider(this);
-            RgbDeviceProvider.Dispose();
         }
 
-        public void PopulateDevices()
+        /// <summary>
+        ///     Applies the saved device definitions while the provider runs: devices of new definitions arrive, devices of
+        ///     removed definitions are unplugged and devices whose layout has other LEDs now are replaced
+        /// </summary>
+        public void ApplyDefinitions()
         {
-            PluginSetting<List<DeviceDefinition>> definitions = _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>());
-            if (definitions.Value == null)
-                definitions.Value = new List<DeviceDefinition>();
+            if (RgbDeviceProvider is RGBDeviceProvider rgbDeviceProvider)
+                SimulateDevices(rgbDeviceProvider);
+        }
 
+        /// <inheritdoc />
+        protected override IRGBDeviceProvider CreateRgbDeviceProvider(DeviceProviderContext context)
+        {
             _deviceLayouts.Clear();
-            RgbDeviceProvider.ClearFakeDeviceDefinitions();
-            foreach (DeviceDefinition definition in definitions.Value)
-            {
-                ArtemisLayout layout = new(definition.Layout);
-                _deviceLayouts.Add(layout);
-                RgbDeviceProvider.AddFakeDeviceDefinition(layout.RgbLayout);
-            }
-
-            try
-            {
-                _deviceService.AddDeviceProvider(this);
-            }
-            catch (Exception e)
-            {
-                _logger.Warning(e, "Debug device provided failed to initialize, check paths");
-            }
+            RGBDeviceProvider rgbDeviceProvider = new(context.Configure(new DebugDeviceProviderOptions()), context.LoggerFactory);
+            SimulateDevices(rgbDeviceProvider);
+            return rgbDeviceProvider;
         }
 
         public override ArtemisLayout LoadLayout(ArtemisDevice rgbDevice)
         {
-            if (rgbDevice.RgbDevice is DebugRGBDevice debugRgbDevice)
+            return _deviceLayouts.TryGetValue(rgbDevice.RgbDevice.Id.HardwareKey, out ArtemisLayout layout) ? layout : base.LoadLayout(rgbDevice);
+        }
+
+        // Every definition is a device identified by its layout path, so it keeps its settings across restarts
+        private void SimulateDevices(RGBDeviceProvider rgbDeviceProvider)
+        {
+            PluginSetting<List<DeviceDefinition>> definitions = _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>());
+            HashSet<string> layoutPaths = (definitions.Value ?? new List<DeviceDefinition>())
+                .Where(d => !string.IsNullOrWhiteSpace(d.Layout))
+                .Select(d => d.Layout.Trim())
+                .ToHashSet();
+
+            foreach (string layoutPath in _deviceLayouts.Keys.Where(k => !layoutPaths.Contains(k)).ToList())
             {
-                ArtemisLayout artemisLayout = _deviceLayouts.FirstOrDefault(d => d.RgbLayout == debugRgbDevice.Layout);
-                return artemisLayout ?? base.LoadLayout(rgbDevice);
+                _deviceLayouts.TryRemove(layoutPath, out _);
+                rgbDeviceProvider.SimulateDepart(new DeviceId(rgbDeviceProvider.Name, layoutPath));
             }
 
-            return base.LoadLayout(rgbDevice);
+            foreach (string layoutPath in layoutPaths)
+            {
+                ArtemisLayout layout = new(layoutPath);
+                if (!layout.IsValid)
+                {
+                    _logger.Warning("Debug device layout {LayoutPath} couldn't be loaded: {Error}", layoutPath, layout.LoadError);
+                    continue;
+                }
+
+                // The layout first, a device that is replaced loads it again
+                _deviceLayouts[layoutPath] = layout;
+                rgbDeviceProvider.SimulateArrive(layout.RgbLayout, layoutPath);
+            }
         }
     }
 }

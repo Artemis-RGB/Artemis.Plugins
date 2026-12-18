@@ -8,9 +8,10 @@
     <Grid RowDefinitions="Auto,Auto,300,Auto,Auto,*">
         <StackPanel Grid.Row="0" Classes="plugin-introduction">
             <TextBlock TextWrapping="Wrap">
-                Enter absolute paths to the device layout and choose the image layout you wish to test.
+                Enter the OpenRGB SDK servers Artemis should connect to, and make sure the SDK server is started in OpenRGB.
+                Without any server, Artemis connects to OpenRGB on this computer (127.0.0.1, port 6742).
                 <LineBreak />
-                Please note that currently RGB.NET does not support changing devices on runtime and so any changes below won't be applied until you restart Artemis.
+                Servers that aren't running yet are connected to as soon as they start. Changes are applied when you save them.
             </TextBlock>
         </StackPanel>
 
@@ -22,11 +23,8 @@
                       HeadersVisibility="All">
                 <DataGrid.Columns>
                     <DataGridTextColumn Width="*"
-                                        Binding="{Binding ClientName}"
-                                        Header="Client Name" />
-                    <DataGridTextColumn Width="Auto"
-                                        Binding="{Binding Ip}"
-                                        Header="IP Address" />
+                                        Binding="{Binding Host}"
+                                        Header="Host" />
                     <DataGridTextColumn Width="Auto"
                                         Binding="{Binding Port}"
                                         Header="Port" />

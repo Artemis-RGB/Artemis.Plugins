@@ -14,7 +14,6 @@
       <Y>28</Y>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Escape.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -23,7 +22,6 @@
       <X>+12.667</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F1.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -31,7 +29,6 @@
     <Led Id="Keyboard_F2">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F2.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -39,7 +36,6 @@
     <Led Id="Keyboard_F3">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F3.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -47,7 +43,6 @@
     <Led Id="Keyboard_F4">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F4.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -56,7 +51,6 @@
       <X>+12.667</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F5.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -64,7 +58,6 @@
     <Led Id="Keyboard_F6">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F6.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -72,7 +65,6 @@
     <Led Id="Keyboard_F7">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F7.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -80,7 +72,6 @@
     <Led Id="Keyboard_F8">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F8.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -89,7 +80,6 @@
       <X>+11</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F9.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -97,7 +87,6 @@
     <Led Id="Keyboard_F10">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F10.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -105,7 +94,6 @@
     <Led Id="Keyboard_F11">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F11.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -113,7 +101,6 @@
     <Led Id="Keyboard_F12">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F12.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -122,7 +109,6 @@
       <X>+6.75</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="PrintScreen.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -130,7 +116,6 @@
     <Led Id="Keyboard_ScrollLock">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="ScrollLock.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -138,7 +123,6 @@
     <Led Id="Keyboard_PauseBreak">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Pause_Break.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -173,7 +157,6 @@
       <Y>52</Y>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Grave_Tilde.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -181,7 +164,6 @@
     <Led Id="Keyboard_1">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="1_ExclamationMark.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -189,7 +171,6 @@
     <Led Id="Keyboard_2">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="2_At.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -197,7 +178,6 @@
     <Led Id="Keyboard_3">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="3_Hash.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -205,7 +185,6 @@
     <Led Id="Keyboard_4">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="4_Dollar.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -213,7 +192,6 @@
     <Led Id="Keyboard_5">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="5_Percent.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -221,7 +199,6 @@
     <Led Id="Keyboard_6">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="6_Caret.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -229,7 +206,6 @@
     <Led Id="Keyboard_7">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="7_Ampersand.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -237,7 +213,6 @@
     <Led Id="Keyboard_8">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="8_Asterisk.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -245,7 +220,6 @@
     <Led Id="Keyboard_9">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="9_BracketLeft.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -253,7 +227,6 @@
     <Led Id="Keyboard_0">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="0_BracketRight.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -261,7 +234,6 @@
     <Led Id="Keyboard_MinusAndUnderscore">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Dash_Underscore.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -269,7 +241,6 @@
     <Led Id="Keyboard_EqualsAndPlus">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Plus_Equals.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -278,7 +249,6 @@
       <Width>2</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Backspace.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -287,7 +257,6 @@
       <X>+4</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Insert.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -295,7 +264,6 @@
     <Led Id="Keyboard_Home">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Home.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -303,7 +271,6 @@
     <Led Id="Keyboard_PageUp">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="PageUp.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -312,7 +279,6 @@
       <X>+6.75</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -320,7 +286,6 @@
     <Led Id="Keyboard_NumSlash">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Slash.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -328,7 +293,6 @@
     <Led Id="Keyboard_NumAsterisk">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Asterisk.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -336,7 +300,6 @@
     <Led Id="Keyboard_NumMinus">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Minus.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -347,7 +310,6 @@
       <Width>1.5</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Tab.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -355,7 +317,6 @@
     <Led Id="Keyboard_Q">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Q.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -363,7 +324,6 @@
     <Led Id="Keyboard_W">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="W.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -371,7 +331,6 @@
     <Led Id="Keyboard_E">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="E.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -379,7 +338,6 @@
     <Led Id="Keyboard_R">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="R.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -387,7 +345,6 @@
     <Led Id="Keyboard_T">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="T.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -395,7 +352,6 @@
     <Led Id="Keyboard_Y">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Y.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -403,7 +359,6 @@
     <Led Id="Keyboard_U">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="U.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -411,7 +366,6 @@
     <Led Id="Keyboard_I">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="I.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -419,7 +373,6 @@
     <Led Id="Keyboard_O">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="O.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -427,7 +380,6 @@
     <Led Id="Keyboard_P">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="P.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -435,7 +387,6 @@
     <Led Id="Keyboard_BracketLeft">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="SquareBracketLeft_CurlyBracketLeft.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -443,7 +394,6 @@
     <Led Id="Keyboard_BracketRight">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="SquareBracketRight_CurlyBracketRight.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -453,7 +403,6 @@
       <Height>1</Height>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Pipe_Backslash.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -462,7 +411,6 @@
       <X>+4</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Delete.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -470,7 +418,6 @@
     <Led Id="Keyboard_End">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="End.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -478,7 +425,6 @@
     <Led Id="Keyboard_PageDown">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="PageDown.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -487,7 +433,6 @@
       <X>+6.75</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num7_Home.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -495,7 +440,6 @@
     <Led Id="Keyboard_Num8">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num8_ArrowUp.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -503,7 +447,6 @@
     <Led Id="Keyboard_Num9">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num9_PageUp.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -512,7 +455,6 @@
       <Height>2</Height>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="NumPlus.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -523,7 +465,6 @@
       <Width>1.75</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="CapsLock.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -531,7 +472,6 @@
     <Led Id="Keyboard_A">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="A.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -539,7 +479,6 @@
     <Led Id="Keyboard_S">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="S.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -547,7 +486,6 @@
     <Led Id="Keyboard_D">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="D.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -555,7 +493,6 @@
     <Led Id="Keyboard_F">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="F.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -563,7 +500,6 @@
     <Led Id="Keyboard_G">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="G.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -571,7 +507,6 @@
     <Led Id="Keyboard_H">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="H.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -579,7 +514,6 @@
     <Led Id="Keyboard_J">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="J.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -587,7 +521,6 @@
     <Led Id="Keyboard_K">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="K.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -595,7 +528,6 @@
     <Led Id="Keyboard_L">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="L.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -603,7 +535,6 @@
     <Led Id="Keyboard_SemicolonAndColon">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Colon_Semicolon.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -611,7 +542,6 @@
     <Led Id="Keyboard_ApostropheAndDoubleQuote">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="SingleQuote_DoubleQuote.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -620,7 +550,6 @@
       <Width>2.25</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="US_Enter.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -629,7 +558,6 @@
       <X>+67.5</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num4_ArrowLeft.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -637,7 +565,6 @@
     <Led Id="Keyboard_Num5">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num5.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -645,7 +572,6 @@
     <Led Id="Keyboard_Num6">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num6_ArrowRight.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -656,7 +582,6 @@
       <Width>2.25</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="LeftShift.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -664,7 +589,6 @@
     <Led Id="Keyboard_Z">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Z.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -672,7 +596,6 @@
     <Led Id="Keyboard_X">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="X.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -680,7 +603,6 @@
     <Led Id="Keyboard_C">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="C.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -688,7 +610,6 @@
     <Led Id="Keyboard_V">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="V.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -696,7 +617,6 @@
     <Led Id="Keyboard_B">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="B.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -704,7 +624,6 @@
     <Led Id="Keyboard_N">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="N.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -712,7 +631,6 @@
     <Led Id="Keyboard_M">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="M.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -720,7 +638,6 @@
     <Led Id="Keyboard_CommaAndLessThan">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Comma_GreaterThan.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -728,7 +645,6 @@
     <Led Id="Keyboard_PeriodAndBiggerThan">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Period_LessThan.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -736,7 +652,6 @@
     <Led Id="Keyboard_SlashAndQuestionMark">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="QuestionMark_Slash.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -745,7 +660,6 @@
       <Width>2.75</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="RightShift.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -754,7 +668,6 @@
       <X>+22.75</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="CaretUp.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -763,7 +676,6 @@
       <X>+25.75</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num1_End.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -771,7 +683,6 @@
     <Led Id="Keyboard_Num2">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num2_ArrowDown.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -779,7 +690,6 @@
     <Led Id="Keyboard_Num3">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num3_PageDown.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -788,7 +698,6 @@
       <Height>2</Height>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="NumEnter.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -799,7 +708,6 @@
       <Width>1.5</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Control.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -808,7 +716,6 @@
       <Width>1.25</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Windows.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -817,7 +724,6 @@
       <Width>1.25</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Alt.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -826,7 +732,6 @@
       <Width>5.75</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Space.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -835,7 +740,6 @@
       <Width>1.25</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Alt.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -844,7 +748,6 @@
       <Width>1.25</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Windows.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -853,7 +756,6 @@
       <Width>1.25</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Menu.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -862,7 +764,6 @@
       <Width>1.5</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Control.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -871,7 +772,6 @@
       <X>+4</X>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="CaretLeft.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -879,7 +779,6 @@
     <Led Id="Keyboard_ArrowDown">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="CaretDown.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -887,7 +786,6 @@
     <Led Id="Keyboard_ArrowRight">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="CaretRight.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -897,7 +795,6 @@
       <Width>2</Width>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="Num0_Insert.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -905,7 +802,6 @@
     <Led Id="Keyboard_NumPeriodAndDelete">
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="NumPeriod_Delete.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -915,7 +811,6 @@
       <Y>52</Y>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="G1.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -925,7 +820,6 @@
       <Y>+</Y>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="G2.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -935,7 +829,6 @@
       <Y>+</Y>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="G3.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -945,7 +838,6 @@
       <Y>+</Y>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="G4.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>
@@ -955,7 +847,6 @@
       <Y>+</Y>
       <CustomData>
         <LogicalLayouts>
-          <LogicalLayout Name="DE" Image="G5.png" />
           <LogicalLayout Image="" Name="US" />
         </LogicalLayouts>
       </CustomData>

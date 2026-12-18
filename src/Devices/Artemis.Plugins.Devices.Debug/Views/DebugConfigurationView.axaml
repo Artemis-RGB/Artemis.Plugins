@@ -8,9 +8,9 @@
              x:DataType="viewModels:DebugConfigurationViewModel">
     <Grid RowDefinitions="Auto,Auto,*,Auto">
         <TextBlock Classes="plugin-introduction" TextWrapping="Wrap">
-            Enter absolute paths to the device layout and choose the image layout you wish to test.
+            Enter absolute paths to the device layouts you wish to test, every layout becomes a device identified by its path.
             <LineBreak />
-            Please note that currently RGB.NET does not support changing devices on runtime and so any changes below won't be applied until you restart Artemis.
+            Saving applies the changes right away: devices of new layouts are plugged in, devices of removed layouts are unplugged and devices whose layout has other LEDs now are replaced.
         </TextBlock>
 
         <TextBlock Grid.Row="1" Classes="card-title">Device definitions</TextBlock>

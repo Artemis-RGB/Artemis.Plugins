@@ -10,6 +10,8 @@ public static class DeviceExtensions
     {
         // The model name must match and the G6 key should be above the G1 key
         return device.RgbDevice.DeviceInfo.Model.Equals("K95 RGB PLATINUM", StringComparison.InvariantCultureIgnoreCase) &&
-               device.RgbDevice[LedId.Keyboard_Programmable6]!.Location.Y < device.RgbDevice[LedId.Keyboard_Programmable1]!.Location.Y;
+               device.RgbDevice.Leds.TryGet(LedId.Keyboard_Programmable6, out Led? g6) &&
+               device.RgbDevice.Leds.TryGet(LedId.Keyboard_Programmable1, out Led? g1) &&
+               g6.Location.Y < g1.Location.Y;
     }
 }

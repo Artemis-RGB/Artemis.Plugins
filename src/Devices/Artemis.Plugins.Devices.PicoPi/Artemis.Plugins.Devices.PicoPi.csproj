@@ -7,8 +7,7 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="LibUsbDotNet" Version="3.0.87-alpha" />
-    <PackageReference Include="RGB.NET.Devices.PicoPi" Version="3.1.0" />
+    <PackageReference Include="RGB.NET.Devices.PicoPi" Version="[4.0.0-prerelease.2]" />
     <PackageReference Include="McMaster.NETCore.Plugins" />
     <PackageReference Include="Serilog" />
     <PackageReference Include="System.Text.Json" />

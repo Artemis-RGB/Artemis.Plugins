@@ -1,5 +1,4 @@
 ﻿using Artemis.Core;
-using RGB.NET.Core;
 
 namespace Artemis.Plugins.Nodes.General.Nodes.Mathematics;
 
@@ -28,7 +27,7 @@ public class SaturateNode : Node
     #region Methods
 
     /// <inheritdoc />
-    public override void Evaluate() => Result.Value = ((float)Value.Value).Clamp(0f, 1f);
+    public override void Evaluate() => Result.Value = Math.Clamp((float)Value.Value, 0f, 1f);
 
     #endregion
 }

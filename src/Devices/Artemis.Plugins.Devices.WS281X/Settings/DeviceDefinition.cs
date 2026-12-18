@@ -1,5 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
+using RGB.NET.Devices.WS281X.Arduino;
 
 namespace Artemis.Plugins.Devices.WS281X.Settings
 {
@@ -8,7 +10,7 @@ namespace Artemis.Plugins.Devices.WS281X.Settings
         private string _name;
         private string _port;
         private string _hostname;
-        private int _speed = 115200;
+        private int _speed = ArduinoWS281XDeviceDefinition.DEFAULT_BAUD_RATE;
         private DeviceDefinitionType _type;
         
         public string Name
@@ -20,8 +22,18 @@ namespace Artemis.Plugins.Devices.WS281X.Settings
         public DeviceDefinitionType Type
         {
             get => _type;
-            set => SetProperty(ref _type, value);
+            set
+            {
+                if (SetProperty(ref _type, value))
+                    OnPropertyChanged(nameof(SupportHint));
+            }
         }
+
+        /// <summary>
+        ///     Gets a text explaining why the device can't be used anymore, or <see langword="null" /> if it can be used.
+        /// </summary>
+        [JsonIgnore]
+        public string SupportHint => GetSupportHint(Type);
 
         public string Port
         {
@@ -39,12 +51,29 @@ namespace Artemis.Plugins.Devices.WS281X.Settings
             get => _speed;
             set => SetProperty(ref _speed, value);
         }
+
+        /// <summary>
+        ///     Gets a text explaining why devices of the given type can't be used anymore, or <see langword="null" /> if they can be used.
+        /// </summary>
+        public static string GetSupportHint(DeviceDefinitionType? type)
+        {
+            return type switch
+            {
+                DeviceDefinitionType.Bitwizard => "Bitwizard devices are no longer supported.",
+                DeviceDefinitionType.ESP8266 => "ESP8266 devices are no longer supported by this plugin. Flash WLED onto the device and add it to the WLED plugin instead.",
+                _ => null
+            };
+        }
     }
 
     public enum DeviceDefinitionType
     {
         Arduino,
+
+        [Description("Bitwizard (no longer supported)")]
         Bitwizard,
+
+        [Description("ESP8266 (no longer supported)")]
         ESP8266
     }
 

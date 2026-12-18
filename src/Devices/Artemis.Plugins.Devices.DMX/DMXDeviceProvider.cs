@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
-using System.Threading;
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Artemis.Core;
 using Artemis.Core.DeviceProviders;
-using Artemis.Core.Services;
 using Artemis.Plugins.Devices.DMX.Settings;
 using RGB.NET.Core;
+using RGB.NET.Devices.DMX;
 using RGB.NET.Devices.DMX.E131;
 using Serilog;
 using RGBDeviceProvider = RGB.NET.Devices.DMX.DMXDeviceProvider;
@@ -16,37 +17,38 @@ namespace Artemis.Plugins.Devices.DMX
     public class DMXDeviceProvider : DeviceProvider
     {
         private readonly ILogger _logger;
-        private readonly IDeviceService _deviceService;
-        private readonly IRenderService _renderService;
         private readonly PluginSettings _settings;
 
-        public DMXDeviceProvider(ILogger logger, IDeviceService deviceService, IRenderService renderService, PluginSettings settings)
+        public DMXDeviceProvider(ILogger logger, PluginSettings settings)
         {
             _logger = logger;
-            _deviceService = deviceService;
-            _renderService = renderService;
             _settings = settings;
+        }
+
+        /// <inheritdoc />
+        public override bool TurnOffLedsOnStop => _settings.GetSetting("TurnOffLedsOnShutdown", false).Value;
+
+        public override void Enable()
+        {
         }
 
         public override void Disable()
         {
-            if (_settings.GetSetting("TurnOffLedsOnShutdown", false).Value)
-                TurnOffLeds();
-
-            _deviceService.RemoveDeviceProvider(this);
-            RgbDeviceProvider.Exception -= Provider_OnException;
-            RgbDeviceProvider.Dispose();
         }
 
-        public override RGBDeviceProvider RgbDeviceProvider => RGBDeviceProvider.Instance;
-
-        public override void Enable()
+        /// <summary>
+        ///     Applies the saved device definitions by restarting the RGB.NET provider, does nothing while the feature is disabled.
+        /// </summary>
+        public Task ApplyDefinitionsAsync()
         {
-            RgbDeviceProvider.Exception += Provider_OnException;
+            return RestartAsync();
+        }
 
-            PluginSetting<List<DeviceDefinition>> definitions = _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>());
-            RgbDeviceProvider.DeviceDefinitions.Clear();
-            foreach (DeviceDefinition deviceDefinition in definitions.Value)
+        /// <inheritdoc />
+        protected override IRGBDeviceProvider CreateRgbDeviceProvider(DeviceProviderContext context)
+        {
+            DMXDeviceProviderOptions options = new();
+            foreach (DeviceDefinition deviceDefinition in _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>()).Value)
             {
                 E131DMXDeviceDefinition definition = new(deviceDefinition.Hostname)
                 {
@@ -56,42 +58,26 @@ namespace Artemis.Plugins.Devices.DMX
                     Universe = deviceDefinition.Universe
                 };
 
-                for (int i = 0; i < deviceDefinition.LedDefinitions.Count; i++)
+                try
                 {
-                    LedDefinition ledDefinition = deviceDefinition.LedDefinitions[i];
-                    LedId ledId = LedId.LedStripe1 + i;
-                    int rChannel = ledDefinition.R;
-                    int gChannel = ledDefinition.G;
-                    int bChannel = ledDefinition.B;
-                    definition.AddLed(ledId, (rChannel, c => c.GetR()), (gChannel, c => c.GetG()), (bChannel, c => c.GetB()));
+                    for (int i = 0; i < deviceDefinition.LedDefinitions.Count; i++)
+                    {
+                        LedDefinition ledDefinition = deviceDefinition.LedDefinitions[i];
+                        definition.AddLed(LedId.LedStripe1 + i, ledDefinition.R, ledDefinition.G, ledDefinition.B);
+                    }
+                }
+                catch (ArgumentException e)
+                {
+                    // A channel outside of the universe, skip the device like RGB.NET skips other invalid definitions
+                    _logger.Warning(e, "Skipping DMX device {name} at {hostname}: {message}", deviceDefinition.Name, deviceDefinition.Hostname, e.Message);
+                    continue;
                 }
 
-                RgbDeviceProvider.AddDeviceDefinition(definition);
+                options.DeviceDefinitions.Add(definition);
             }
 
-            _deviceService.AddDeviceProvider(this);
-        }
-
-        private void Provider_OnException(object sender, ExceptionEventArgs args) => _logger.Debug(args.Exception, "DMX Exception: {message}", args.Exception.Message);
-
-        private void TurnOffLeds()
-        {
-            // Disable the LEDs on every device before we leave
-            foreach (IRGBDevice rgbDevice in RgbDeviceProvider.Devices)
-            {
-                ListLedGroup _ = new(_renderService.Surface, rgbDevice)
-                {
-                    Brush = new SolidColorBrush(new Color(0, 0, 0)),
-                    ZIndex = 999
-                };
-            }
-
-            // Don't wait for the next update, force one now and flush all LEDs for good measure
-            _renderService.Surface.Update(true);
-            // Give the update queues time to process
-            Thread.Sleep(200);
-
-            _deviceService.RemoveDeviceProvider(this);
+            // RGB.NET skips definitions it can't use, logs them and reports them as problems of the provider
+            return new RGBDeviceProvider(context.Configure(options), context.LoggerFactory);
         }
     }
 }

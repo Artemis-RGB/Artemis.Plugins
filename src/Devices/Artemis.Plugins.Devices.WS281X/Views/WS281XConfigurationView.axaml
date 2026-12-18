@@ -10,8 +10,10 @@
     <Grid RowDefinitions="Auto,Auto,300,Auto,Auto,*">
         <Grid Grid.Row="0" Classes="plugin-introduction" ColumnDefinitions="*,Auto">
             <TextBlock Grid.Column="0" TextWrapping="Wrap">
-                This plugin supports Arduino, Bitwizard and ESP8266 devices in combination with WS2812B- and WS2811-LED strips.
-                To get started you can use the sketches found on the RGB.NET repository.
+                This plugin supports Arduinos driving WS2812B and WS2811 LED strips.
+                Flash the Arduino with the sketch from the RGB.NET repository, it runs at 500000 baud.
+                Devices are found as soon as their COM port is connected.
+                Bitwizard and ESP8266 devices are no longer supported, flash WLED onto ESP8266 devices and use the WLED plugin instead.
             </TextBlock>
             <HyperlinkButton Grid.Column="1" NavigateUri="https://wiki.artemis-rgb.com/en/guides/user/devices/ws281x" VerticalAlignment="Top">
                 Learn more
@@ -32,10 +34,19 @@
                                         Binding="{Binding Name}"
                                         Header="Name"
                                         IsReadOnly="True" />
-                    <DataGridTextColumn Width="Auto"
-                                        Binding="{Binding Type}"
-                                        Header="Type"
-                                        IsReadOnly="True" />
+                    <DataGridTemplateColumn Width="Auto" Header="Type" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="5">
+                                    <TextBlock Text="{Binding Type}" VerticalAlignment="Center" />
+                                    <avalonia:MaterialIcon Kind="AlertCircle"
+                                                           Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                                           ToolTip.Tip="{Binding SupportHint}"
+                                                           IsVisible="{Binding SupportHint, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
                     <DataGridTemplateColumn Width="Auto" Header="COM port" IsReadOnly="True" CanUserResize="False">
                         <DataGridTemplateColumn.CellTemplate>

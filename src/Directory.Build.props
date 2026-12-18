@@ -1,6 +1,7 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
-        <UseArtemisNugetPackages>true</UseArtemisNugetPackages>
+        <!-- Built against a local Artemis build of the RGB.NET 4 branch until its packages are published -->
+        <UseArtemisNugetPackages>false</UseArtemisNugetPackages>
     </PropertyGroup>
 
     <ItemGroup Condition="$(UseArtemisNugetPackages)">
@@ -15,12 +16,12 @@
         <PackageReference Include="GenHTTP.Core" Version="10.3.0" />
         <PackageReference Include="GenHTTP.Modules.Webservices" Version="10.3.0" />
         <PackageReference Include="HidSharp" Version="2.6.4" />
+        <PackageReference Include="HPPH" Version="2.0.0" />
         <PackageReference Include="Humanizer.Core" Version="3.0.1" />
         <PackageReference Include="JetBrains.Annotations" Version="2025.2.4" />
         <PackageReference Include="McMaster.NETCore.Plugins" Version="2.0.0" />
-        <PackageReference Include="RGB.NET.Core" Version="3.1.0 " />
-        <PackageReference Include="RGB.NET.Layout" Version="3.1.0 " />
-        <PackageReference Include="RGB.NET.Presets" Version="3.1.0 " />
+        <PackageReference Include="RGB.NET.Core" Version="[4.0.0-prerelease.2]" />
+        <PackageReference Include="RGB.NET.Layout" Version="[4.0.0-prerelease.2]" />
         <PackageReference Include="Serilog" Version="4.3.0" />
         <PackageReference Include="SkiaSharp" Version="2.88.9" />
         <PackageReference Include="System.Text.Json" Version="10.0.1" />
@@ -42,15 +43,15 @@
 
     <ItemGroup Condition="!$(UseArtemisNugetPackages)">
         <Reference Include="Artemis.Core">
-            <HintPath>..\..\..\..\Artemis\src\Artemis.Core\bin\net9.0\Artemis.Core.dll</HintPath>
+            <HintPath>..\..\..\..\Artemis\src\Artemis.Core\bin\net10.0\Artemis.Core.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="Artemis.Storage">
-            <HintPath>..\..\..\..\Artemis\src\Artemis.Core\bin\net9.0\Artemis.Storage.dll</HintPath>
+            <HintPath>..\..\..\..\Artemis\src\Artemis.Core\bin\net10.0\Artemis.Storage.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="Artemis.UI.Shared">
-            <HintPath>..\..\..\..\Artemis\src\Artemis.UI.Shared\bin\net9.0\Artemis.UI.Shared.dll</HintPath>
+            <HintPath>..\..\..\..\Artemis\src\Artemis.UI.Shared\bin\net10.0\Artemis.UI.Shared.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>

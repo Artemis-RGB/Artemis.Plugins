@@ -1,14 +1,9 @@
 using System;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Threading;
 using Artemis.Core;
 using Artemis.Core.DeviceProviders;
-using Artemis.Core.Services;
 using Artemis.Plugins.Devices.Corsair.Extensions;
 using RGB.NET.Core;
-using RGB.NET.Devices.Corsair;
+using RGB.NET.Devices.CorsairLegacy;
 using Serilog;
 using RGBDeviceProvider = RGB.NET.Devices.CorsairLegacy.CorsairLegacyDeviceProvider;
 
@@ -18,67 +13,39 @@ namespace Artemis.Plugins.Devices.Corsair
     public class CorsairLegacyDeviceProvider : DeviceProvider
     {
         private readonly ILogger _logger;
-        private readonly IDeviceService _deviceService;
         private readonly Plugin _plugin;
 
-        public CorsairLegacyDeviceProvider(ILogger logger, IDeviceService deviceService, Plugin plugin)
+        public CorsairLegacyDeviceProvider(ILogger logger, Plugin plugin)
         {
             _logger = logger;
-            _deviceService = deviceService;
             _plugin = plugin;
 
             CanDetectLogicalLayout = true;
             CanDetectPhysicalLayout = true;
             CreateMissingLedsSupported = false;
-            SuspendSupported = true;
         }
-
-        public override RGBDeviceProvider RgbDeviceProvider => RGBDeviceProvider.Instance;
 
         public override void Enable()
         {
             if (_plugin.GetFeature<CorsairDeviceProvider>()!.IsEnabled)
                 throw new ArtemisPluginException("The legacy Corsair device provider cannot be enabled while the new Corsair device provider is enabled");
-
-            if (_deviceService.SuspendedDeviceProviders.Contains(this))
-            {
-                _logger.Information("Suspended, causing one timeout before enabling to allow some time iCUE to wake");
-                Thread.Sleep(16000);
-                return;
-            }
-
-            RGBDeviceProvider.PossibleX64NativePaths.Add(Path.Combine(Plugin.Directory.FullName, "x64", "CUESDK.x64_2019.dll"));
-            RGBDeviceProvider.PossibleX86NativePaths.Add(Path.Combine(Plugin.Directory.FullName, "x86", "CUESDK_2019.dll"));
-            try
-            {
-                RGBDeviceProvider.Instance.Exception += Provider_OnException;
-
-                _deviceService.AddDeviceProvider(this);
-
-                if (RGBDeviceProvider.Instance.ProtocolDetails == null) return;
-                _logger.Debug("Corsair SDK details");
-                _logger.Debug(" - SDK version: {detail}", RGBDeviceProvider.Instance.ProtocolDetails.SdkVersion);
-                _logger.Debug(" - SDK protocol version: {detail}", RGBDeviceProvider.Instance.ProtocolDetails.SdkProtocolVersion);
-                _logger.Debug(" - Server version: {detail}", RGBDeviceProvider.Instance.ProtocolDetails.ServerVersion);
-                _logger.Debug(" - Server protocol version: {detail}", RGBDeviceProvider.Instance.ProtocolDetails.ServerProtocolVersion);
-            }
-            catch (CUEException e)
-            {
-                throw new ArtemisPluginException($"Corsair SDK threw error: {e.Error}", e);
-            }
         }
-
-        private void Provider_OnException(object sender, ExceptionEventArgs args) => _logger.Debug(args.Exception, "Corsair Exception: {message}", args.Exception.Message);
 
         public override void Disable()
         {
-            _deviceService.RemoveDeviceProvider(this);
-
-            RGBDeviceProvider.Instance.Exception -= Provider_OnException;
-            RGBDeviceProvider.Instance.Dispose();
         }
 
-        public override string GetLogicalLayout(IKeyboard keyboard)
+        /// <inheritdoc />
+        protected override IRGBDeviceProvider CreateRgbDeviceProvider(DeviceProviderContext context)
+        {
+            // The plugin folder is searched first, RGB.NET finds x64/CUESDK.x64_2019.dll in it. RGB.NET connects again
+            // when iCUE restarts or the system wakes up, so the provider doesn't have to be restarted for that
+            RGBDeviceProvider rgbDeviceProvider = new(context.Configure(new CorsairLegacyDeviceProviderOptions()), context.LoggerFactory);
+            rgbDeviceProvider.StateChanged += RgbDeviceProviderOnStateChanged;
+            return rgbDeviceProvider;
+        }
+
+        public override string GetLogicalLayout(IRGBDevice keyboard)
         {
             if (keyboard.DeviceInfo is CorsairKeyboardRGBDeviceInfo keyboardInfo)
             {
@@ -96,13 +63,26 @@ namespace Artemis.Plugins.Devices.Corsair
             // Pumps can have different amounts of LEDs but share the model name "PUMP", by including the LED count in the layout name
             // we can still have different layouts of each type of pump
             if (device.RgbDevice.DeviceInfo.Model.Equals("pump", StringComparison.InvariantCultureIgnoreCase))
-                return $"PUMP-{device.RgbDevice.Count()}-ZONE.xml";
+                return $"PUMP-{device.RgbDevice.Leds.Count}-ZONE";
 
-            // Early K95 Platinum models used the first key of columns of 3, use alternative layout
+            // Early K95 Platinum models used the first key of columns of 3, use alternative layout. The physical layout is
+            // added when the layout is looked for
             if (device.IsEarlyK95Platinum())
-                return $"K95 RGB PLATINUM-ALT-{device.PhysicalLayout.ToString().ToUpper()}.xml";
+                return "K95 RGB PLATINUM-ALT";
 
             return base.GetDeviceLayoutName(device);
+        }
+
+        private void RgbDeviceProviderOnStateChanged(object? sender, ProviderStateChangedEventArgs e)
+        {
+            if (e.NewState != ProviderState.Ready || sender is not RGBDeviceProvider { ProtocolDetails: { } details })
+                return;
+
+            _logger.Debug("Corsair SDK details");
+            _logger.Debug(" - SDK version: {detail}", details.SdkVersion);
+            _logger.Debug(" - SDK protocol version: {detail}", details.SdkProtocolVersion);
+            _logger.Debug(" - Server version: {detail}", details.ServerVersion);
+            _logger.Debug(" - Server protocol version: {detail}", details.ServerProtocolVersion);
         }
     }
 }

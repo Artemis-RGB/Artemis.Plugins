@@ -1,5 +1,4 @@
 ﻿using Artemis.Core;
-using RGB.NET.Core;
 
 namespace Artemis.Plugins.Nodes.General.Nodes.Mathematics;
 
@@ -32,7 +31,14 @@ public class ClampNode : Node
     #region Methods
 
     /// <inheritdoc />
-    public override void Evaluate() => Result.Value = ((float)Value.Value).Clamp(Min.Value, Max.Value);
+    public override void Evaluate()
+    {
+        // Not Math.Clamp, it throws if Min is greater than Max
+        float value = Value.Value;
+        float min = Min.Value;
+        float max = Max.Value;
+        Result.Value = value < min ? min : value > max ? max : value;
+    }
 
     #endregion
 }

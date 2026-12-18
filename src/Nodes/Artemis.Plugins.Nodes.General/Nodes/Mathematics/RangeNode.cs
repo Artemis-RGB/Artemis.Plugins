@@ -1,5 +1,4 @@
 ﻿using Artemis.Core;
-using RGB.NET.Core;
 
 namespace Artemis.Plugins.Nodes.General.Nodes.Mathematics;
 
@@ -36,7 +35,7 @@ public class RangeNode : Node
     {
         int min = Min.Value;
         int max = Max.Value;
-        float percentage = ((float)Percentage.Value).Clamp(0f, 1f);
+        float percentage = Math.Clamp((float)Percentage.Value, 0f, 1f);
 
         int range = max - min;
 

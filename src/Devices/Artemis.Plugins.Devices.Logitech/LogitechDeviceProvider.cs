@@ -1,82 +1,76 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Artemis.Core.DeviceProviders;
-using Artemis.Core.Services;
-using HidSharp;
 using RGB.NET.Core;
+using RGB.NET.Devices.Logitech;
 using Serilog;
-using Serilog.Events;
 using RGBDeviceProvider = RGB.NET.Devices.Logitech.LogitechDeviceProvider;
 
 namespace Artemis.Plugins.Devices.Logitech
 {
     public class LogitechDeviceProvider : DeviceProvider
     {
-        private const int VENDOR_ID = 0x046D;
         private static readonly string[] LogitechProcesses = ["lghub_agent", "lghub_system_tray", "lghub", "LCore"];
-        
+
         private readonly ILogger _logger;
-        private readonly IDeviceService _deviceService;
 
-        public LogitechDeviceProvider(IDeviceService deviceService, ILogger logger)
+        public LogitechDeviceProvider(ILogger logger)
         {
-            _deviceService = deviceService;
             _logger = logger;
-
-            SuspendSupported = true;
         }
-
-        public override RGBDeviceProvider RgbDeviceProvider => RGBDeviceProvider.Instance;
 
         public override void Enable()
         {
             SdkHelper.EnsureSdkAvailable(_logger);
-            
-            RGBDeviceProvider.PossibleX64NativePaths.Add(Path.Combine(Plugin.Directory.FullName, "x64", "LogitechLedEnginesWrapper.dll"));
-            RGBDeviceProvider.PossibleX86NativePaths.Add(Path.Combine(Plugin.Directory.FullName, "x86", "LogitechLedEnginesWrapper.dll"));
-
-            RgbDeviceProvider.Exception += Provider_OnException;
-            _deviceService.AddDeviceProvider(this);
-
-            if (_logger.IsEnabled(LogEventLevel.Debug))
-                LogDeviceIds();
         }
 
         public override void Disable()
         {
-            _deviceService.RemoveDeviceProvider(this);
-            RgbDeviceProvider.Exception -= Provider_OnException;
-            RgbDeviceProvider.Dispose();
         }
 
-        public override void Suspend()
+        /// <inheritdoc />
+        protected override IRGBDeviceProvider CreateRgbDeviceProvider(DeviceProviderContext context)
         {
-            // Kill all Logitech processes, during plugin Enable they will be restarted
-            List<Process> processes = Process.GetProcesses().Where(p => LogitechProcesses.Contains(p.ProcessName)).ToList();
-            foreach (Process process in processes)
-                process.Kill();
+            // The plugin folder is searched first, RGB.NET finds x64/LogitechLedEnginesWrapper.dll in it. RGB.NET also logs
+            // Logitech USB devices it has no definition for
+            return new RGBDeviceProvider(context.Configure(new LogitechDeviceProviderOptions()), context.LoggerFactory);
         }
 
-        private void Provider_OnException(object sender, ExceptionEventArgs args) => _logger.Debug(args.Exception, "Logitech Exception: {message}", args.Exception.Message);
-
-        private void LogDeviceIds()
+        /// <inheritdoc />
+        public override Task OnControlReleasedAsync()
         {
-            List<HidDevice> devices = DeviceList.Local.GetHidDevices(VENDOR_ID).DistinctBy(d => d.ProductID).ToList();
-            _logger.Debug("Found {count} Logitech device(s)", devices.Count);
-            foreach (HidDevice hidDevice in devices)
+            // The SDK can't hand the devices back, kill the Logitech software instead. It's started again when Artemis takes
+            // the devices back
+            foreach (Process process in Process.GetProcesses().Where(p => LogitechProcesses.Contains(p.ProcessName)))
             {
                 try
                 {
-                    _logger.Debug("Found Logitech device {name} with PID 0x{pid}", hidDevice.GetFriendlyName(), hidDevice.ProductID.ToString("X"));
+                    process.Kill();
                 }
-                catch (Exception)
+                catch (Exception e)
                 {
-                    _logger.Debug("Found Logitech device with PID 0x{pid}", hidDevice.ProductID.ToString("X"));
+                    _logger.Warning(e, "Failed to stop Logitech process {name}", process.ProcessName);
                 }
             }
+
+            return Task.CompletedTask;
+        }
+
+        /// <inheritdoc />
+        public override Task OnControlResumingAsync()
+        {
+            try
+            {
+                SdkHelper.EnsureSdkAvailable(_logger);
+            }
+            catch (Exception e)
+            {
+                _logger.Warning(e, "Failed to start the Logitech software");
+            }
+
+            return Task.CompletedTask;
         }
     }
 }
