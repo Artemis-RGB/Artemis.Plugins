@@ -3,7 +3,6 @@ using System.Collections.ObjectModel;
 using System.Reactive;
 using System.Threading.Tasks;
 using Artemis.Core;
-using Artemis.Core.Services;
 using Artemis.Plugins.Devices.DMX.Settings;
 using Artemis.Plugins.Devices.DMX.ViewModels.Dialogs;
 using Artemis.UI.Shared;
@@ -16,16 +15,14 @@ namespace Artemis.Plugins.Devices.DMX.ViewModels
     public class DMXConfigurationViewModel : PluginConfigurationViewModel
     {
         private readonly PluginSetting<List<DeviceDefinition>> _definitions;
-        private readonly IPluginManagementService _pluginManagementService;
         private readonly PluginSettings _settings;
         private readonly IWindowService _windowService;
 
-        public DMXConfigurationViewModel(Plugin plugin, PluginSettings settings, IWindowService windowService, IPluginManagementService pluginManagementService)
+        public DMXConfigurationViewModel(Plugin plugin, PluginSettings settings, IWindowService windowService)
             : base(plugin)
         {
             _settings = settings;
             _windowService = windowService;
-            _pluginManagementService = pluginManagementService;
             _definitions = _settings.GetSetting("DeviceDefinitions", new List<DeviceDefinition>());
 
             Definitions = new ObservableCollection<DeviceDefinition>(_definitions.Value);
@@ -93,14 +90,8 @@ namespace Artemis.Plugins.Devices.DMX.ViewModels
             _definitions.Save();
             TurnOffLedsOnShutdown.Save();
 
-            // Fire & forget re-enabling the plugin
-            Task.Run(() =>
-            {
-                DMXDeviceProvider deviceProvider = Plugin.GetFeature<DMXDeviceProvider>();
-                if (deviceProvider == null || !deviceProvider.IsEnabled) return;
-                _pluginManagementService.DisablePluginFeature(deviceProvider, false);
-                _pluginManagementService.EnablePluginFeature(deviceProvider, false);
-            });
+            // Fire & forget restarting the provider, if that fails the feature is disabled and shows why
+            Plugin.GetFeature<DMXDeviceProvider>()?.ApplyDefinitionsAsync();
 
             Close();
         }
