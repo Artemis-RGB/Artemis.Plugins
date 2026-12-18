@@ -2,6 +2,7 @@
 using Artemis.Core;
 using Artemis.Core.DeviceProviders;
 using Artemis.Core.Services;
+using Artemis.Plugins.Devices.OpenRGB.Settings;
 using RGB.NET.Core;
 using RGB.NET.Devices.OpenRGB;
 using Serilog;
@@ -20,7 +21,7 @@ namespace Artemis.Plugins.Devices.OpenRGB
         private readonly ILogger _logger;
         private readonly IDeviceService _deviceService;
 
-        private readonly PluginSetting<List<OpenRGBServerDefinition>> _deviceDefinitionsSettings;
+        private readonly PluginSetting<List<OpenRGBServerSetting>> _serversSetting;
         private readonly PluginSetting<bool> _forceAddAllDevicesSetting;
         private readonly Timer _reconnectTimer;
 
@@ -29,15 +30,7 @@ namespace Artemis.Plugins.Devices.OpenRGB
             _logger = logger;
             _deviceService = deviceService;
             _forceAddAllDevicesSetting = settings.GetSetting("ForceAddAllDevices", false);
-            _deviceDefinitionsSettings = settings.GetSetting("DeviceDefinitions", new List<OpenRGBServerDefinition>
-            {
-                new()
-                {
-                    ClientName = "Artemis",
-                    Ip = "127.0.0.1",
-                    Port = 6742
-                }
-            });
+            _serversSetting = OpenRGBSettings.GetServers(settings);
             CreateMissingLedsSupported = false;
             RemoveExcessiveLedsSupported = true;
 
@@ -51,8 +44,8 @@ namespace Artemis.Plugins.Devices.OpenRGB
         {
             RgbDeviceProvider.Exception += Provider_OnException;
 
-            foreach (OpenRGBServerDefinition def in _deviceDefinitionsSettings.Value)
-                RgbDeviceProvider.DeviceDefinitions.Add(def);
+            foreach (OpenRGBServerSetting server in _serversSetting.Value)
+                RgbDeviceProvider.DeviceDefinitions.Add(new OpenRGBServerDefinition(server.Host, server.Port, server.Key));
             RgbDeviceProvider.ForceAddAllDevices = _forceAddAllDevicesSetting.Value;
 
             _deviceService.AddDeviceProvider(this);

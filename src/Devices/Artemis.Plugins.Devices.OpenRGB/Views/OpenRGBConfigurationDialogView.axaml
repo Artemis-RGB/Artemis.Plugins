@@ -22,11 +22,8 @@
                       HeadersVisibility="All">
                 <DataGrid.Columns>
                     <DataGridTextColumn Width="*"
-                                        Binding="{Binding ClientName}"
-                                        Header="Client Name" />
-                    <DataGridTextColumn Width="Auto"
-                                        Binding="{Binding Ip}"
-                                        Header="IP Address" />
+                                        Binding="{Binding Host}"
+                                        Header="Host" />
                     <DataGridTextColumn Width="Auto"
                                         Binding="{Binding Port}"
                                         Header="Port" />
